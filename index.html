@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2b2136">
+    <link rel="icon" href="./mark.svg" type="image/svg+xml">
+    <title>Sniper: Tower Watch</title>
+    <script type="module" crossorigin src="./assets/index-pxapdfNt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8rZu9lzK.css">
+  </head>
+  <body>
+    <main id="game">
+      <div id="view" aria-label="View from the watchtower"></div>
+      <div id="scope" aria-hidden="true"><i></i></div>
+      <div id="hit-confirm" aria-hidden="true"></div>
+      <header id="hud" hidden>
+        <div class="phase">
+          <div class="phase-sigil" aria-hidden="true">
+            <svg class="ui-icon phase-moon" viewBox="0 0 96 96"><use href="./watch-hud.svg#moon"></use></svg>
+            <svg class="ui-icon phase-sun" viewBox="0 0 64 64"><use href="./ui-icons.svg#sun"></use></svg>
+          </div>
+          <div class="phase-mark">
+            <small id="location"></small><strong id="phase"></strong><small id="status"></small>
+          </div>
+          <div id="night-clock" class="night-clock">
+            <strong id="clock-value">0:30</strong>
+            <small id="clock-label">WAVE ENDS IN</small>
+            <progress id="clock-meter" aria-label="Time left in the wave" value="30" max="30"></progress>
+          </div>
+        </div>
+        <ol id="shift-track" class="shift-track" aria-label="Campaign progress">
+        </ol>
+        <div class="stats">
+          <div id="wall" class="wall-status">
+            <svg class="ui-icon wall-sigil" viewBox="0 0 96 96" aria-hidden="true"><use href="./watch-hud.svg#gate"></use></svg>
+            <small>WALL</small><strong id="wall-value"></strong>
+            <progress id="wall-meter" aria-label="Wall strength" value="100" max="100"></progress>
+            <span id="wall-loss" role="status" hidden></span>
+          </div>
+          <div id="ammo-box" class="ammo-status">
+            <small id="ammo-label">AMMO</small><strong id="ammo"></strong>
+            <span id="ammo-rounds" aria-hidden="true"></span>
+            <progress id="ammo-meter" aria-label="Rounds in magazine" value="3" max="3"></progress>
+          </div>
+          <div class="balance">
+            <svg class="ui-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="./ui-icons.svg#shield"></use></svg>
+            <small>REPUTATION</small><strong id="reputation"></strong>
+          </div>
+          <div class="balance">
+            <svg class="ui-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="./ui-icons.svg#coin"></use></svg>
+            <small>COINS</small><strong id="cash"></strong>
+          </div>
+        </div>
+      </header>
+      <aside id="objective" hidden aria-label="Active request">
+        <small>REQUEST</small>
+        <strong id="objective-title"></strong>
+        <p id="objective-clue"></p>
+      </aside>
+      <div id="guide-targets" aria-hidden="true">
+        <span class="guide-target" hidden></span>
+        <span class="guide-target" hidden></span>
+        <span class="guide-target" hidden></span>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="day-dock" hidden>
+      <aside id="jobs" hidden aria-labelledby="jobs-title">
+        <header class="jobs-heading">
+          <h2 id="jobs-title">Requests <span id="jobs-count"></span></h2>
+          <button type="button" class="secondary" id="jobs-toggle" aria-expanded="true" aria-controls="jobs-content">Collapse</button>
+        </header>
+        <div id="jobs-content">
+          <div id="jobs-cards"></div>
+          <div class="job-actions board-actions" id="jobs-actions"></div>
+        </div>
+      </aside>
+      <button id="next" type="button"></button>
+      </div>
+      <footer id="controls" hidden>
+        <span id="look-control">Mouse · Look</span>
+        <span>LMB · Fire</span>
+        <span>RMB · Max zoom</span>
+        <span>Wheel · Zoom <b id="zoom">1×</b></span>
+        <span id="reload-control">R · Reload</span>
+        <span id="grenade-control" hidden>G · Grenades <b id="grenade-count">0</b></span>
+        <span><kbd id="return-key">Esc</kbd> · <span id="return-label">Pause</span></span>
+        <span class="help-key"><kbd>H</kbd> Controls</span>
+      </footer>
+      <div id="overlay"><section id="panel" aria-labelledby="panel-title"></section></div>
+      <button type="button" class="secondary" id="sound-toggle" aria-pressed="true" aria-label="Sound on">
+        <svg class="ui-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="./ui-icons.svg#sound"></use></svg>
+      </button>
+      <dialog id="encounter" aria-labelledby="encounter-name">
+        <div class="brief-stack">
+          <header>
+            <svg viewBox="0 0 96 96" aria-hidden="true"><use href="./watch-hud.svg#moon"/></svg>
+            <div><small>OUTER GATE</small><h1 id="encounter-name"></h1></div>
+          </header>
+          <section id="brief-list"></section>
+        </div>
+      </dialog>
+      <dialog id="equipment-shop" aria-labelledby="equipment-title">
+        <div class="equipment-room">
+          <header class="equipment-header">
+            <button type="button" class="secondary" id="equipment-back"><span aria-hidden="true">←</span> Back to requests</button>
+            <h2 id="equipment-title"></h2>
+            <span class="equipment-balance">
+              <svg class="ui-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="./ui-icons.svg#coin"></use></svg>
+              <small>Coins</small><strong id="equipment-cash"></strong>
+            </span>
+          </header>
+          <nav id="equipment-categories" aria-label="Categories"></nav>
+          <div class="equipment-floor">
+            <div id="equipment-stage">
+              <canvas id="equipment-canvas" aria-label="Interactive 3D display"></canvas>
+              <button type="button" class="secondary" id="equipment-inspect" aria-pressed="false" hidden>Inspect</button>
+            </div>
+            <div id="equipment-details"></div>
+          </div>
+          <div id="equipment-items" aria-label="Items on display"></div>
+          <footer class="equipment-footer">
+            <p id="equipment-loadout"></p>
+            <p id="equipment-feedback" role="status"></p>
+          </footer>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>
