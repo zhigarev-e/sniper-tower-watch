@@ -6,8 +6,23 @@
     <meta name="theme-color" content="#2b2136">
     <link rel="icon" href="./mark.svg" type="image/svg+xml">
     <title>Sniper: Tower Watch</title>
-    <script type="module" crossorigin src="./assets/index-BWrh3iSY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-f7tlcyKr.css">
+    <script>
+      // Choose once per visit so rotation never resets the current watch.
+      const override = new URLSearchParams(location.search).get('mobile');
+      const touchDevice = navigator.userAgentData?.mobile ||
+        matchMedia('(pointer: coarse)').matches ||
+        (navigator.maxTouchPoints > 0 && matchMedia('(orientation: portrait)').matches);
+      const portraitWatch = override === '1' || (override !== '0' && touchDevice);
+      if (portraitWatch) document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';
+      const watchStyle = document.createElement('link');
+      watchStyle.rel = 'stylesheet';
+      watchStyle.href = portraitWatch ? './assets/index-DkisT6A-.css' : './assets/index-f7tlcyKr.css';
+      const styleReady = new Promise((resolve, reject) => {
+        watchStyle.onload = resolve;
+        watchStyle.onerror = reject;
+      });
+      document.head.append(watchStyle);
+    </script>
   </head>
   <body>
     <div id="boot-watch" role="status" style="position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(ellipse at 50% 65%,#513863,#18162e 74%);color:#ffebbb;font:700 22px Georgia,serif">
@@ -130,5 +145,17 @@
         </div>
       </dialog>
     </main>
+    <script type="module">
+      if (portraitWatch) document.querySelector('#equipment-back').lastChild.textContent = ' Back';
+      try {
+        await styleReady;
+        if (portraitWatch) await import('./assets/index-BEV1T7Ml.js');
+        else await import('./assets/index-BWrh3iSY.js');
+      } catch (error) {
+        console.error(error);
+        const cover = document.querySelector('#boot-watch');
+        if (cover) cover.textContent = 'Unable to load Tower Watch. Please reload the page.';
+      }
+    </script>
   </body>
 </html>
