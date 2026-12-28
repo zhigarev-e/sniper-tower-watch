@@ -16,7 +16,7 @@
       if (portraitWatch) document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';
       const watchStyle = document.createElement('link');
       watchStyle.rel = 'stylesheet';
-      watchStyle.href = portraitWatch ? './assets/index-DkisT6A-.css' : './assets/index-f7tlcyKr.css';
+      watchStyle.href = portraitWatch ? './assets/index-BGEmFNc2.css' : './assets/index-f7tlcyKr.css';
       const styleReady = new Promise((resolve, reject) => {
         watchStyle.onload = resolve;
         watchStyle.onerror = reject;
@@ -149,7 +149,7 @@
       if (portraitWatch) document.querySelector('#equipment-back').lastChild.textContent = ' Back';
       try {
         await styleReady;
-        if (portraitWatch) await import('./assets/index-BRb0Iwx3.js');
+        if (portraitWatch) await import('./assets/index-BzEByImN.js');
         else await import('./assets/index-BWrh3iSY.js');
       } catch (error) {
         console.error(error);
